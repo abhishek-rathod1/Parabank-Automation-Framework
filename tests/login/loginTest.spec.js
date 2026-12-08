@@ -30,4 +30,19 @@ test("PB-002 Login with invalid credential", async ({page})=>{
 
 })
 
+test("PB-003 Submit login with both fields blank", async ({page})=>{
+
+    await page.goto("https://parabank.parasoft.com/parabank/index.htm");
+    
+    const loginPage = new LoginPage(page);
+    await loginPage.login('', '');
+    
+
+    await expect(page.locator('//h1[@class="title"]')).toBeVisible();
+    
+    // expect(page.url()).toBe("https://parabank.parasoft.com/parabank/overview.htm");
+
+
+})
+
 
